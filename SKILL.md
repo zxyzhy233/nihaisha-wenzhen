@@ -1,6 +1,6 @@
 ---
 name: nihaisha
-description: Use this skill when the user asks about Ni Haisha / 倪海厦 TCM course material, especially Shang Han Lun / 伤寒论, Jingui / 金匮要略, Zhongjing Xinfa / 仲景心法, clinical cases / 临床案例 / 倪师医案, Bagang Bianzheng / 八纲辨证, Fuyang Forum / 扶阳论坛, Yijinjing / 易筋经, Liang Dong dialogue / 梁冬对话倪师, Stanford lecture / 斯坦福大学演讲, Tianji / 天纪 / 易经 / 阳宅 / 紫微斗数, Huangdi Neijing / 黄帝内经, Shennong Bencao / 神农本草, acupuncture / 针灸, meridians, acupoints, six-channel pattern identification, symptom-to-formula routing, formula comparison, lesson review, board/PPT screenshot evidence, or course-derived study notes. This skill is for educational distillation and study support only, not medical diagnosis, prescriptions, dosage, or individualized treatment.
+description: Use this skill when the user asks about Ni Haisha / 倪海厦 TCM course material, especially Shang Han Lun / 伤寒论, Jingui / 金匮要略, Zhongjing Xinfa / 仲景心法, clinical cases / 临床案例 / 倪师医案, Bagang Bianzheng / 八纲辨证, Fuyang Forum / 扶阳论坛, Yijinjing / 易筋经, Liang Dong dialogue / 梁冬对话倪师, Stanford lecture / 斯坦福大学演讲, Tianji / 天纪 / 易经 / 阳宅 / 紫微斗数, Huangdi Neijing / 黄帝内经, Shennong Bencao / 神农本草, acupuncture / 针灸, meridians, acupoints, six-channel pattern identification, iterative symptom inquiry / 问诊追问 for all real symptom questions, symptom-to-formula routing, formula comparison, lesson review, board/PPT screenshot evidence, or course-derived study notes. This skill is for educational distillation and study support only, not medical diagnosis, prescriptions, dosage, or individualized treatment.
 metadata:
   short-description: 倪海厦《伤寒论》《金匮要略》《仲景心法》《临床案例》《八纲辨证》《扶阳论坛》《易筋经》《梁冬对话》《斯坦福演讲》《天纪》《黄帝内经》《神农本草》《针灸》课程学习、方证穴位辨析和板书证据索引
 ---
@@ -19,6 +19,7 @@ This skill is educational. Do not present content as diagnosis, prescription, or
 2. Open `references/index.md` first, then load only the relevant module:
    - User-facing learning entry: `references/learning-entry.md`.
    - Beginner/plain-language questions: `references/beginner-questions.md`.
+   - Any real symptom question: `references/interactive-inquiry.md` first, then `references/symptom-index.md`, `references/six-channel.md`, and `references/formula-patterns.md` as needed.
    - Detailed scenario routing: `references/usage-scenarios.md`.
    - Symptoms or cases: `references/symptom-index.md`, then `references/six-channel.md`, then `references/formula-patterns.md` if a formula comparison is needed.
    - Formula queries: `references/formula-patterns.md`, with `references/six-channel.md` for context.
@@ -48,7 +49,7 @@ This skill is educational. Do not present content as diagnosis, prescription, or
    - Course overview or older all-in-one lookup: `references/shanghanlun.md`.
    - Board/PPT/source evidence: prefer `python scripts/search_screenshots.py <terms...>` for ranked results; use `rg` on `references/screenshot-evidence.md` only for quick manual lookup.
 3. Answer in the structure that matches the task:
-   - Symptom or case: pattern differentiation, missing evidence, possible course方证, cautions, and no personal prescription.
+   - Symptom or case: use the interactive inquiry flow below for all real symptom questions; give candidate pattern directions, ask the highest-yield differentiating questions, update the reasoning after each user answer, and avoid personal prescriptions.
    - Formula: course方证, symptom cluster, course方义, contraindications/cautions, related formulas, lesson labels.
    - Lesson study: chapter outline, key concepts, formulas, review questions, and screenshot evidence keywords.
    - Evidence request: return course, timestamp, brief note, and absolute screenshot path. Prefer results that match all important query terms. If the environment can display a local image and the user asks to see it, open the relevant screenshot path.
@@ -59,12 +60,28 @@ When the user asks whether the structure is suitable, or what the learner's purp
 
 If the user uses plain everyday language rather than TCM terms, open `references/beginner-questions.md` first. Translate the question into simple differentiating questions before using 六经 or 方证 terminology.
 
+## Interactive Symptom Inquiry
+
+For every real symptom question, use `references/interactive-inquiry.md` before finalizing a pattern direction. Do not answer as a one-shot diagnosis or stop after listing missing information.
+
+1. Start with safety triage and state this is 倪海厦课程学习 / 中医理论整理, not diagnosis or medication advice.
+2. Load the relevant knowledge route: translate the complaint through `symptom-index.md` / `six-channel.md` / `formula-patterns.md` or the relevant course module before choosing questions.
+3. Form 2-4 candidate pattern directions from the current evidence.
+4. Ask only 1-3 high-yield differentiating questions per turn. Prefer questions about 大便, 小便, 口渴/冷热饮, 寒热, 汗, 腹诊, 睡眠, 手足温度, 胃口, and symptom timing.
+5. After each user answer, update the inquiry state:
+   - known evidence
+   - ruled-out or weakened directions
+   - current leading pattern direction
+   - next discriminating question
+6. Stop when the pattern direction is sufficiently narrowed, the user asks for course references, or safety risk requires clinician evaluation.
+7. Name the result as a course pattern direction such as 太阴脾虚寒湿, 湿热困脾, 痰湿中阻夹郁热, 少阳枢机不利, 少阴虚寒风险, etc.; do not present it as a confirmed disease diagnosis.
+
 ## Safety Requirements
 
 - Always frame the content as 倪海厦课程学习 or 中医理论整理, not medical diagnosis.
 - Do not provide an individualized prescription, dosage, or instruction that a user can directly self-administer.
 - For 四逆汤辈, 附子类, 大承气汤/急下存阴, 抵当汤, 大陷胸汤, 癌症/肿瘤/阴实, pregnancy, pediatric cases, severe pain, chest pain, altered consciousness, dehydration, or other urgent signs, add a clear warning to seek professional care immediately.
-- If the user describes real symptoms, first state what information is missing before comparing course方证.
+- If the user describes real symptoms, use interactive inquiry first; do not finalize a course方证 until the key differentiating questions have been answered or the limitation is explicit.
 
 ## Style
 

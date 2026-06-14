@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | `learning-entry.md` | 用户学习首页，按“学这个为了做什么”组织 | 判断用户目的、设计用户入口、评估结构是否适合学习时 |
 | `beginner-questions.md` | 普通用户白话问法入口 | 用户不懂中医术语，用“感冒、拉肚子、手脚冷、睡不着”等日常语言提问时 |
+| `interactive-inquiry.md` | 所有真实症状问答的交互式问诊流程 | 用户描述真实症状时，先通过一问一答逐步缩小证型，再进入方证或课程资料 |
 | `usage-scenarios.md` | 用户使用场景路由 | 不确定用户入口，或要设计回答结构时 |
 | `six-channel.md` | 六经辨证细模块 | 问太阳/阳明/少阳/三阴病，或症状需先定位层次 |
 | `formula-patterns.md` | 方剂方证细模块 | 问某个方、方证鉴别、禁忌、相关方 |
@@ -133,7 +134,8 @@
 
 ## 检索建议
 
-- 症状问题：先 `symptom-index.md`，再 `six-channel.md`，最后 `formula-patterns.md`。
+- 真实症状问答：一律先 `interactive-inquiry.md` 建立追问状态，再按需要进入 `symptom-index.md`、`six-channel.md`、`formula-patterns.md`。
+- 症状资料检索：先 `symptom-index.md`，再 `six-channel.md`，最后 `formula-patterns.md`。
 - 白话问题：先 `beginner-questions.md`，把普通话问题转成分水岭，再进入症状/六经/方证模块。
 - 方剂问题：先 `formula-patterns.md`，必要时回到 `six-channel.md` 看病机层次。
 - 逐课问题：用 `lesson-map.md`，再按课次查 `screenshot-evidence.md`。
